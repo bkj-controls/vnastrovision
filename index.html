@@ -342,6 +342,10 @@
     .lang-switch { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 12px; border: 1px solid var(--vn-gold); border-radius: var(--radius-sm); color: var(--vn-maroon); background: var(--vn-white); text-decoration: none; font-weight: 600; font-size: .85rem; white-space: nowrap; }
     .lang-switch:hover { background: var(--vn-maroon); color: #fff; }
     @media (max-width: 639px) { .lang-switch { min-height: 36px; padding: 6px 10px; } }
+    .form-group { display: contents; }
+    .form-group[hidden] { display: none; }
+    .form-hint { grid-column: 1 / -1; background: var(--vn-sand); border: 1px dashed var(--vn-gold); border-radius: var(--radius-sm); padding: 12px 14px; color: var(--vn-muted); font-size: .92rem; margin: 0; }
+    .form-hint[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -540,62 +544,82 @@
           <div class="field full" id="f-service">
             <label for="service">Report <span class="req" aria-hidden="true">*</span></label>
             <select id="service" name="service" required aria-describedby="err-service">
-              <option value="">Select a report</option>
-              <option value="1-Page Jathagam">1-Page Jathagam</option>
-              <option value="Vazhnaal Jathagam">Vazhnaal Jathagam</option>
-              <option value="Thirumana Porutham">Thirumana Porutham</option>
-              <option value="Baby Names by Birth Star and Numerology">Baby Names by Birth Star and Numerology</option>
+              <option value="">Select a report</option><option value="1-Page Jathagam">1-Page Jathagam</option><option value="Vazhnaal Jathagam">Vazhnaal Jathagam</option><option value="Thirumana Porutham">Thirumana Porutham</option><option value="Baby Names by Birth Star and Numerology">Baby Names by Birth Star and Numerology</option>
             </select>
             <div class="error" id="err-service">Please select a report.</div>
           </div>
-
+        <div class="form-hint" id="form-hint">Select a report above to see the details we need.</div>
+        <div class="form-group" id="grp-standard" hidden>
           <div class="field" id="f-name">
             <label for="name">Full Name <span class="req" aria-hidden="true">*</span></label>
             <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
-            <div class="error" id="err-name">Please enter your name.</div>
+            <div class="error" id="err-name">Please enter the full name.</div>
           </div>
-
-          <div class="field" id="f-phone">
-            <label for="phone">WhatsApp / Phone <span class="req" aria-hidden="true">*</span></label>
-            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Country code and number" required aria-describedby="err-phone">
-            <div class="error" id="err-phone">Enter a valid phone number with country code (7 to 15 digits).</div>
-          </div>
-
           <div class="field" id="f-dob">
             <label for="dob">Date of Birth <span class="req" aria-hidden="true">*</span></label>
             <input id="dob" name="dob" type="date" required aria-describedby="err-dob">
             <div class="error" id="err-dob">Please enter a valid date of birth.</div>
           </div>
-
           <div class="field" id="f-tob">
             <label for="tob">Time of Birth <span class="req" aria-hidden="true">*</span></label>
             <input id="tob" name="tob" type="time" required aria-describedby="err-tob">
             <div class="error" id="err-tob">Please enter the time of birth.</div>
           </div>
-
-          <div class="field full" id="f-pob">
-            <label for="pob">Place of Birth <span class="req" aria-hidden="true">*</span></label>
-            <input id="pob" name="pob" type="text" placeholder="City, State / Province, Country" required aria-describedby="err-pob">
-            <div class="error" id="err-pob">Please enter the place of birth.</div>
+          <div class="field" id="f-pob">
+            <label for="pob">Location (Place of Birth) <span class="req" aria-hidden="true">*</span></label>
+            <input id="pob" name="pob" type="text" placeholder="Location (Place of Birth)" required aria-describedby="err-pob">
+            <div class="error" id="err-pob">Please enter the location.</div>
           </div>
-
-          <div class="form-group-title">Partner Details <span class="opt">(Porutham only)</span></div>
-
-          <div class="field">
-            <label for="p-dob">Partner's Date of Birth</label>
-            <input id="p-dob" name="p_dob" type="date">
+        </div>
+        <div class="form-group" id="grp-porutham" hidden>
+          <div class="form-group-title">Bride's Details</div>
+          <div class="field" id="f-b-name">
+            <label for="b-name">Bride's Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="b-name" name="b-name" type="text" required aria-describedby="err-b-name">
+            <div class="error" id="err-b-name">Please enter the full name.</div>
           </div>
-
-          <div class="field">
-            <label for="p-tob">Partner's Time of Birth</label>
-            <input id="p-tob" name="p_tob" type="time">
+          <div class="field" id="f-b-dob">
+            <label for="b-dob">Date of Birth <span class="req" aria-hidden="true">*</span></label>
+            <input id="b-dob" name="b-dob" type="date" required aria-describedby="err-b-dob">
+            <div class="error" id="err-b-dob">Please enter a valid date of birth.</div>
           </div>
-
-          <div class="field full">
-            <label for="p-pob">Partner's Place of Birth</label>
-            <input id="p-pob" name="p_pob" type="text" placeholder="City, State / Province, Country">
+          <div class="field" id="f-b-star">
+            <label for="b-star">Star (Nakshatra) <span class="req" aria-hidden="true">*</span></label>
+            <select id="b-star" name="b-star" required aria-describedby="err-b-star"><option value="">Select star</option><option value="Ashwini">Ashwini</option><option value="Bharani">Bharani</option><option value="Krittika">Krittika</option><option value="Rohini">Rohini</option><option value="Mrigashira">Mrigashira</option><option value="Ardra">Ardra</option><option value="Punarvasu">Punarvasu</option><option value="Pushya">Pushya</option><option value="Ashlesha">Ashlesha</option><option value="Magha">Magha</option><option value="Purva Phalguni">Purva Phalguni</option><option value="Uttara Phalguni">Uttara Phalguni</option><option value="Hasta">Hasta</option><option value="Chitra">Chitra</option><option value="Swati">Swati</option><option value="Vishakha">Vishakha</option><option value="Anuradha">Anuradha</option><option value="Jyeshtha">Jyeshtha</option><option value="Mula">Mula</option><option value="Purva Ashadha">Purva Ashadha</option><option value="Uttara Ashadha">Uttara Ashadha</option><option value="Shravana">Shravana</option><option value="Dhanishta">Dhanishta</option><option value="Shatabhisha">Shatabhisha</option><option value="Purva Bhadrapada">Purva Bhadrapada</option><option value="Uttara Bhadrapada">Uttara Bhadrapada</option><option value="Revati">Revati</option></select>
+            <div class="error" id="err-b-star">Please select the star.</div>
           </div>
-
+          <div class="field" id="f-b-patham">
+            <label for="b-patham">Patham <span class="req" aria-hidden="true">*</span></label>
+            <select id="b-patham" name="b-patham" required aria-describedby="err-b-patham"><option value="">Select patham</option><option value="1st Patham">1st Patham</option><option value="2nd Patham">2nd Patham</option><option value="3rd Patham">3rd Patham</option><option value="4th Patham">4th Patham</option></select>
+            <div class="error" id="err-b-patham">Please select the patham.</div>
+          </div>
+          <div class="form-group-title">Groom's Details</div>
+          <div class="field" id="f-g-name">
+            <label for="g-name">Groom's Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="g-name" name="g-name" type="text" required aria-describedby="err-g-name">
+            <div class="error" id="err-g-name">Please enter the full name.</div>
+          </div>
+          <div class="field" id="f-g-dob">
+            <label for="g-dob">Date of Birth <span class="req" aria-hidden="true">*</span></label>
+            <input id="g-dob" name="g-dob" type="date" required aria-describedby="err-g-dob">
+            <div class="error" id="err-g-dob">Please enter a valid date of birth.</div>
+          </div>
+          <div class="field" id="f-g-star">
+            <label for="g-star">Star (Nakshatra) <span class="req" aria-hidden="true">*</span></label>
+            <select id="g-star" name="g-star" required aria-describedby="err-g-star"><option value="">Select star</option><option value="Ashwini">Ashwini</option><option value="Bharani">Bharani</option><option value="Krittika">Krittika</option><option value="Rohini">Rohini</option><option value="Mrigashira">Mrigashira</option><option value="Ardra">Ardra</option><option value="Punarvasu">Punarvasu</option><option value="Pushya">Pushya</option><option value="Ashlesha">Ashlesha</option><option value="Magha">Magha</option><option value="Purva Phalguni">Purva Phalguni</option><option value="Uttara Phalguni">Uttara Phalguni</option><option value="Hasta">Hasta</option><option value="Chitra">Chitra</option><option value="Swati">Swati</option><option value="Vishakha">Vishakha</option><option value="Anuradha">Anuradha</option><option value="Jyeshtha">Jyeshtha</option><option value="Mula">Mula</option><option value="Purva Ashadha">Purva Ashadha</option><option value="Uttara Ashadha">Uttara Ashadha</option><option value="Shravana">Shravana</option><option value="Dhanishta">Dhanishta</option><option value="Shatabhisha">Shatabhisha</option><option value="Purva Bhadrapada">Purva Bhadrapada</option><option value="Uttara Bhadrapada">Uttara Bhadrapada</option><option value="Revati">Revati</option></select>
+            <div class="error" id="err-g-star">Please select the star.</div>
+          </div>
+          <div class="field" id="f-g-patham">
+            <label for="g-patham">Patham <span class="req" aria-hidden="true">*</span></label>
+            <select id="g-patham" name="g-patham" required aria-describedby="err-g-patham"><option value="">Select patham</option><option value="1st Patham">1st Patham</option><option value="2nd Patham">2nd Patham</option><option value="3rd Patham">3rd Patham</option><option value="4th Patham">4th Patham</option></select>
+            <div class="error" id="err-g-patham">Please select the patham.</div>
+          </div>
+        </div>
+          <div class="field" id="f-phone">
+            <label for="phone">WhatsApp / Phone <span class="req" aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Country code and number" required aria-describedby="err-phone">
+            <div class="error" id="err-phone">Enter a valid phone number with country code (7 to 15 digits).</div>
+          </div>
           <div class="field full">
             <label for="lang">Preferred Language</label>
             <select id="lang" name="lang">
@@ -603,13 +627,11 @@
               <option value="Tamil">Tamil</option>
             </select>
           </div>
-
           <div class="field full">
             <label for="notes">Additional Notes <span class="opt">(optional)</span></label>
             <textarea id="notes" name="notes" placeholder="Any details that would help us prepare your report."></textarea>
           </div>
         </div>
-
         <div class="form-actions">
           <button type="button" class="btn btn-whatsapp" id="send-wa">Send via WhatsApp</button>
           <button type="submit" class="btn btn-maroon" id="send-form">Submit Request</button>
@@ -749,8 +771,14 @@
   if (yr) yr.textContent = new Date().getFullYear();
 
   var WA_NUMBER = '919843999939';
+  var PORUTHAM = 'Thirumana Porutham';
+  var MSG = {"fields": "Please complete the highlighted fields.", "ok": "WhatsApp is opening with your details. Please tap send in WhatsApp to complete your request. Your form is kept, so you can edit it if needed.", "ok2": "WhatsApp is opening with your details. Please tap send in WhatsApp to complete your request. Your form is kept, so you can edit it if needed."};
   var form = document.getElementById('booking-form');
   var statusEl = document.getElementById('form-status');
+  var hint = document.getElementById('form-hint');
+  var stdGroup = document.getElementById('grp-standard');
+  var porGroup = document.getElementById('grp-porutham');
+  var WA_TEXT = "Vanakkam, I would like to order a report.";
 
   function setError(fieldId, show) {
     var wrap = document.getElementById(fieldId);
@@ -760,42 +788,84 @@
     if (input) input.setAttribute('aria-invalid', show ? 'true' : 'false');
   }
 
+  function setGroup(group, on) {
+    group.hidden = !on;
+    Array.prototype.forEach.call(group.querySelectorAll('input, select'), function (el) {
+      el.disabled = !on;
+      if (!on) el.setAttribute('aria-invalid', 'false');
+    });
+  }
+
+  function clearErrors() {
+    Array.prototype.forEach.call(form.querySelectorAll('.field'), function (f) { f.classList.remove('invalid'); });
+  }
+
+  function refresh() {
+    var s = form.service.value;
+    setGroup(stdGroup, !!s && s !== PORUTHAM);
+    setGroup(porGroup, s === PORUTHAM);
+    hint.hidden = !!s;
+  }
+
+  form.service.addEventListener('change', function () {
+    clearErrors();
+    refresh();
+  });
+
+  function filled(v) { return (v || '').trim().length >= 2; }
+  function validDate(v) { return !!v && new Date(v) <= new Date(); }
+
   function validate() {
     var ok = true;
+    function check(map) {
+      Object.keys(map).forEach(function (id) {
+        setError(id, !map[id]);
+        if (!map[id]) ok = false;
+      });
+    }
+    var s = form.service.value;
+    if (!s) {
+      setError('f-service', true);
+      ok = false;
+    } else {
+      setError('f-service', false);
+    }
     var phone = form.phone.value.replace(/[\s\-().]/g, '');
-    var checks = {
-      'f-service': !!form.service.value.trim(),
-      'f-name': form.name.value.trim().length >= 2,
-      'f-phone': /^\+?\d{7,15}$/.test(phone),
-      'f-dob': !!form.dob.value && new Date(form.dob.value) <= new Date(),
-      'f-tob': !!form.tob.value,
-      'f-pob': form.pob.value.trim().length >= 2
-    };
-    Object.keys(checks).forEach(function (id) {
-      setError(id, !checks[id]);
-      if (!checks[id]) ok = false;
-    });
+    var base = { 'f-phone': /^\+?\d{7,15}$/.test(phone) };
+    if (s === PORUTHAM) {
+      check(Object.assign(base, {
+        'f-b-name': filled(form['b-name'].value),
+        'f-b-dob': validDate(form['b-dob'].value),
+        'f-b-star': !!form['b-star'].value,
+        'f-b-patham': !!form['b-patham'].value,
+        'f-g-name': filled(form['g-name'].value),
+        'f-g-dob': validDate(form['g-dob'].value),
+        'f-g-star': !!form['g-star'].value,
+        'f-g-patham': !!form['g-patham'].value
+      }));
+    } else if (s) {
+      check(Object.assign(base, {
+        'f-name': filled(form.name.value),
+        'f-dob': validDate(form.dob.value),
+        'f-tob': !!form.tob.value,
+        'f-pob': filled(form.pob.value)
+      }));
+    } else {
+      check(base);
+    }
     return ok;
   }
 
   function buildMessage() {
-    var v = function (n) { return (form.elements[n].value || '').trim(); };
-    var lines = [
-      'Vanakkam, I would like to order a report.',
-      '',
-      'Report: ' + v('service'),
-      'Name: ' + v('name'),
-      'Phone: ' + v('phone'),
-      'Date of Birth: ' + v('dob'),
-      'Time of Birth: ' + v('tob'),
-      'Place of Birth: ' + v('pob')
-    ];
-    if (v('p_dob') || v('p_tob') || v('p_pob')) {
-      lines.push('Partner Date of Birth: ' + v('p_dob'));
-      lines.push('Partner Time of Birth: ' + v('p_tob'));
-      lines.push('Partner Place of Birth: ' + v('p_pob'));
+    var v = function (n) { return (form.elements[n] ? form.elements[n].value || '' : '').trim(); };
+    var lines = [WA_TEXT, '', 'Report: ' + v('service')];
+    if (v('service') === PORUTHAM) {
+      lines.push('', 'Bride Name: ' + v('b-name'), 'Bride Date of Birth: ' + v('b-dob'), 'Bride Star: ' + v('b-star'), 'Bride Patham: ' + v('b-patham'));
+      lines.push('', 'Groom Name: ' + v('g-name'), 'Groom Date of Birth: ' + v('g-dob'), 'Groom Star: ' + v('g-star'), 'Groom Patham: ' + v('g-patham'));
+    } else {
+      lines.push('Name: ' + v('name'), 'Date of Birth: ' + v('dob'), 'Time of Birth: ' + v('tob'), 'Location: ' + v('pob'));
     }
-    lines.push('Preferred Language: ' + v('lang'));
+    lines.push('', 'Phone: ' + v('phone'), 'Preferred Language: ' + v('lang'));
     var notes = v('notes');
     if (notes) lines.push('Notes: ' + notes);
     return lines.join('\n');
@@ -813,23 +883,25 @@
 
   document.getElementById('send-wa').addEventListener('click', function () {
     if (!validate()) {
-      showStatus('err', 'Please complete the highlighted fields.');
+      showStatus('err', MSG.fields);
       return;
     }
     openWhatsApp();
-    showStatus('ok', 'WhatsApp is opening with your details. Please tap send to complete your request.');
+    showStatus('ok', MSG.ok);
   });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (form.website && form.website.value) return; // honeypot
     if (!validate()) {
-      showStatus('err', 'Please complete the highlighted fields.');
+      showStatus('err', MSG.fields);
       return;
     }
     openWhatsApp();
-    showStatus('ok', 'WhatsApp is opening with your details. Please tap send in WhatsApp to complete your request. Your form is kept, so you can edit it if needed.');
+    showStatus('ok', MSG.ok);
   });
+
+  refresh();
 })();
 </script>
 

@@ -343,6 +343,10 @@
     .lang-switch { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 12px; border: 1px solid var(--vn-gold); border-radius: var(--radius-sm); color: var(--vn-maroon); background: var(--vn-white); text-decoration: none; font-weight: 600; font-size: .85rem; white-space: nowrap; }
     .lang-switch:hover { background: var(--vn-maroon); color: #fff; }
     @media (max-width: 639px) { .lang-switch { min-height: 36px; padding: 6px 10px; } }
+    .form-group { display: contents; }
+    .form-group[hidden] { display: none; }
+    .form-hint { grid-column: 1 / -1; background: var(--vn-sand); border: 1px dashed var(--vn-gold); border-radius: var(--radius-sm); padding: 12px 14px; color: var(--vn-muted); font-size: .92rem; margin: 0; }
+    .form-hint[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -541,62 +545,82 @@
           <div class="field full" id="f-service">
             <label for="service">அறிக்கை <span class="req" aria-hidden="true">*</span></label>
             <select id="service" name="service" required aria-describedby="err-service">
-              <option value="">அறிக்கையைத் தேர்ந்தெடுக்கவும்</option>
-              <option value="1-Page Jathagam">1 பக்க ஜாதகம்</option>
-              <option value="Vazhnaal Jathagam">வாழ்நாள் ஜாதகம்</option>
-              <option value="Thirumana Porutham">திருமண பொருத்தம்</option>
-              <option value="Baby Names by Birth Star and Numerology">நட்சத்திரம் &amp; எண் கணிதம் அடிப்படையிலான குழந்தை பெயர்கள்</option>
+              <option value="">அறிக்கையைத் தேர்ந்தெடுக்கவும்</option><option value="1-Page Jathagam">1 பக்க ஜாதகம்</option><option value="Vazhnaal Jathagam">வாழ்நாள் ஜாதகம்</option><option value="Thirumana Porutham">திருமண பொருத்தம்</option><option value="Baby Names by Birth Star and Numerology">நட்சத்திரம் &amp; எண் கணிதம் அடிப்படையிலான குழந்தை பெயர்கள்</option>
             </select>
             <div class="error" id="err-service">தயவுசெய்து ஓர் அறிக்கையைத் தேர்ந்தெடுக்கவும்.</div>
           </div>
-
+        <div class="form-hint" id="form-hint">கீழே ஓர் அறிக்கையைத் தேர்ந்தெடுத்தால், தேவையான விவரங்கள் காட்டப்படும்.</div>
+        <div class="form-group" id="grp-standard" hidden>
           <div class="field" id="f-name">
             <label for="name">முழு பெயர் <span class="req" aria-hidden="true">*</span></label>
             <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
-            <div class="error" id="err-name">தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்.</div>
+            <div class="error" id="err-name">தயவுசெய்து முழு பெயரை உள்ளிடவும்.</div>
           </div>
-
-          <div class="field" id="f-phone">
-            <label for="phone">WhatsApp / தொலைபேசி <span class="req" aria-hidden="true">*</span></label>
-            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="நாட்டுக் குறியீடு மற்றும் எண்" required aria-describedby="err-phone">
-            <div class="error" id="err-phone">நாட்டுக் குறியீட்டுடன் சரியான தொலைபேசி எண்ணை உள்ளிடவும் (7 முதல் 15 இலக்கங்கள்).</div>
-          </div>
-
           <div class="field" id="f-dob">
             <label for="dob">பிறந்த தேதி <span class="req" aria-hidden="true">*</span></label>
             <input id="dob" name="dob" type="date" required aria-describedby="err-dob">
             <div class="error" id="err-dob">சரியான பிறந்த தேதியை உள்ளிடவும்.</div>
           </div>
-
           <div class="field" id="f-tob">
             <label for="tob">பிறந்த நேரம் <span class="req" aria-hidden="true">*</span></label>
             <input id="tob" name="tob" type="time" required aria-describedby="err-tob">
             <div class="error" id="err-tob">பிறந்த நேரத்தை உள்ளிடவும்.</div>
           </div>
-
-          <div class="field full" id="f-pob">
-            <label for="pob">பிறந்த இடம் <span class="req" aria-hidden="true">*</span></label>
-            <input id="pob" name="pob" type="text" placeholder="ஊர், மாநிலம் / மாகாணம், நாடு" required aria-describedby="err-pob">
-            <div class="error" id="err-pob">பிறந்த இடத்தை உள்ளிடவும்.</div>
+          <div class="field" id="f-pob">
+            <label for="pob">இருப்பிடம் (பிறந்த இடம்) <span class="req" aria-hidden="true">*</span></label>
+            <input id="pob" name="pob" type="text" placeholder="இருப்பிடம் (பிறந்த இடம்)" required aria-describedby="err-pob">
+            <div class="error" id="err-pob">இருப்பிடத்தை உள்ளிடவும்.</div>
           </div>
-
-          <div class="form-group-title">துணையின் விவரங்கள் <span class="opt">(திருமண பொருத்தத்திற்கு மட்டும்)</span></div>
-
-          <div class="field">
-            <label for="p-dob">துணையின் பிறந்த தேதி</label>
-            <input id="p-dob" name="p_dob" type="date">
+        </div>
+        <div class="form-group" id="grp-porutham" hidden>
+          <div class="form-group-title">மணமகள் விவரங்கள்</div>
+          <div class="field" id="f-b-name">
+            <label for="b-name">மணமகள் முழு பெயர் <span class="req" aria-hidden="true">*</span></label>
+            <input id="b-name" name="b-name" type="text" required aria-describedby="err-b-name">
+            <div class="error" id="err-b-name">தயவுசெய்து முழு பெயரை உள்ளிடவும்.</div>
           </div>
-
-          <div class="field">
-            <label for="p-tob">துணையின் பிறந்த நேரம்</label>
-            <input id="p-tob" name="p_tob" type="time">
+          <div class="field" id="f-b-dob">
+            <label for="b-dob">பிறந்த தேதி <span class="req" aria-hidden="true">*</span></label>
+            <input id="b-dob" name="b-dob" type="date" required aria-describedby="err-b-dob">
+            <div class="error" id="err-b-dob">சரியான பிறந்த தேதியை உள்ளிடவும்.</div>
           </div>
-
-          <div class="field full">
-            <label for="p-pob">துணையின் பிறந்த இடம்</label>
-            <input id="p-pob" name="p_pob" type="text" placeholder="ஊர், மாநிலம் / மாகாணம், நாடு">
+          <div class="field" id="f-b-star">
+            <label for="b-star">நட்சத்திரம் <span class="req" aria-hidden="true">*</span></label>
+            <select id="b-star" name="b-star" required aria-describedby="err-b-star"><option value="">நட்சத்திரத்தைத் தேர்ந்தெடுக்கவும்</option><option value="Ashwini">அசுவினி</option><option value="Bharani">பரணி</option><option value="Krittika">கார்த்திகை</option><option value="Rohini">ரோகிணி</option><option value="Mrigashira">மிருகசீரிஷம்</option><option value="Ardra">திருவாதிரை</option><option value="Punarvasu">புனர்பூசம்</option><option value="Pushya">பூசம்</option><option value="Ashlesha">ஆயில்யம்</option><option value="Magha">மகம்</option><option value="Purva Phalguni">பூரம்</option><option value="Uttara Phalguni">உத்திரம்</option><option value="Hasta">அஸ்தம்</option><option value="Chitra">சித்திரை</option><option value="Swati">சுவாதி</option><option value="Vishakha">விசாகம்</option><option value="Anuradha">அனுஷம்</option><option value="Jyeshtha">கேட்டை</option><option value="Mula">மூலம்</option><option value="Purva Ashadha">பூராடம்</option><option value="Uttara Ashadha">உத்திராடம்</option><option value="Shravana">திருவோணம்</option><option value="Dhanishta">அவிட்டம்</option><option value="Shatabhisha">சதயம்</option><option value="Purva Bhadrapada">பூரட்டாதி</option><option value="Uttara Bhadrapada">உத்திரட்டாதி</option><option value="Revati">ரேவதி</option></select>
+            <div class="error" id="err-b-star">நட்சத்திரத்தைத் தேர்ந்தெடுக்கவும்.</div>
           </div>
-
+          <div class="field" id="f-b-patham">
+            <label for="b-patham">பாதம் <span class="req" aria-hidden="true">*</span></label>
+            <select id="b-patham" name="b-patham" required aria-describedby="err-b-patham"><option value="">பாதத்தைத் தேர்ந்தெடுக்கவும்</option><option value="1st Patham">1ம் பாதம்</option><option value="2nd Patham">2ம் பாதம்</option><option value="3rd Patham">3ம் பாதம்</option><option value="4th Patham">4ம் பாதம்</option></select>
+            <div class="error" id="err-b-patham">பாதத்தைத் தேர்ந்தெடுக்கவும்.</div>
+          </div>
+          <div class="form-group-title">மணமகன் விவரங்கள்</div>
+          <div class="field" id="f-g-name">
+            <label for="g-name">மணமகன் முழு பெயர் <span class="req" aria-hidden="true">*</span></label>
+            <input id="g-name" name="g-name" type="text" required aria-describedby="err-g-name">
+            <div class="error" id="err-g-name">தயவுசெய்து முழு பெயரை உள்ளிடவும்.</div>
+          </div>
+          <div class="field" id="f-g-dob">
+            <label for="g-dob">பிறந்த தேதி <span class="req" aria-hidden="true">*</span></label>
+            <input id="g-dob" name="g-dob" type="date" required aria-describedby="err-g-dob">
+            <div class="error" id="err-g-dob">சரியான பிறந்த தேதியை உள்ளிடவும்.</div>
+          </div>
+          <div class="field" id="f-g-star">
+            <label for="g-star">நட்சத்திரம் <span class="req" aria-hidden="true">*</span></label>
+            <select id="g-star" name="g-star" required aria-describedby="err-g-star"><option value="">நட்சத்திரத்தைத் தேர்ந்தெடுக்கவும்</option><option value="Ashwini">அசுவினி</option><option value="Bharani">பரணி</option><option value="Krittika">கார்த்திகை</option><option value="Rohini">ரோகிணி</option><option value="Mrigashira">மிருகசீரிஷம்</option><option value="Ardra">திருவாதிரை</option><option value="Punarvasu">புனர்பூசம்</option><option value="Pushya">பூசம்</option><option value="Ashlesha">ஆயில்யம்</option><option value="Magha">மகம்</option><option value="Purva Phalguni">பூரம்</option><option value="Uttara Phalguni">உத்திரம்</option><option value="Hasta">அஸ்தம்</option><option value="Chitra">சித்திரை</option><option value="Swati">சுவாதி</option><option value="Vishakha">விசாகம்</option><option value="Anuradha">அனுஷம்</option><option value="Jyeshtha">கேட்டை</option><option value="Mula">மூலம்</option><option value="Purva Ashadha">பூராடம்</option><option value="Uttara Ashadha">உத்திராடம்</option><option value="Shravana">திருவோணம்</option><option value="Dhanishta">அவிட்டம்</option><option value="Shatabhisha">சதயம்</option><option value="Purva Bhadrapada">பூரட்டாதி</option><option value="Uttara Bhadrapada">உத்திரட்டாதி</option><option value="Revati">ரேவதி</option></select>
+            <div class="error" id="err-g-star">நட்சத்திரத்தைத் தேர்ந்தெடுக்கவும்.</div>
+          </div>
+          <div class="field" id="f-g-patham">
+            <label for="g-patham">பாதம் <span class="req" aria-hidden="true">*</span></label>
+            <select id="g-patham" name="g-patham" required aria-describedby="err-g-patham"><option value="">பாதத்தைத் தேர்ந்தெடுக்கவும்</option><option value="1st Patham">1ம் பாதம்</option><option value="2nd Patham">2ம் பாதம்</option><option value="3rd Patham">3ம் பாதம்</option><option value="4th Patham">4ம் பாதம்</option></select>
+            <div class="error" id="err-g-patham">பாதத்தைத் தேர்ந்தெடுக்கவும்.</div>
+          </div>
+        </div>
+          <div class="field" id="f-phone">
+            <label for="phone">WhatsApp / தொலைபேசி <span class="req" aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="நாட்டுக் குறியீடு மற்றும் எண்" required aria-describedby="err-phone">
+            <div class="error" id="err-phone">நாட்டுக் குறியீட்டுடன் சரியான தொலைபேசி எண்ணை உள்ளிடவும் (7 முதல் 15 இலக்கங்கள்).</div>
+          </div>
           <div class="field full">
             <label for="lang">விரும்பிய மொழி</label>
             <select id="lang" name="lang">
@@ -604,13 +628,11 @@
               <option value="Tamil">தமிழ்</option>
             </select>
           </div>
-
           <div class="field full">
             <label for="notes">கூடுதல் குறிப்புகள் <span class="opt">(விருப்பம்)</span></label>
             <textarea id="notes" name="notes" placeholder="அறிக்கையைத் தயாரிக்க உதவக்கூடிய விவரங்கள் ஏதேனும்."></textarea>
           </div>
         </div>
-
         <div class="form-actions">
           <button type="button" class="btn btn-whatsapp" id="send-wa">WhatsApp மூலம் அனுப்பவும்</button>
           <button type="submit" class="btn btn-maroon" id="send-form">கோரிக்கையைச் சமர்ப்பிக்கவும்</button>
@@ -750,8 +772,14 @@
   if (yr) yr.textContent = new Date().getFullYear();
 
   var WA_NUMBER = '919843999939';
+  var PORUTHAM = 'Thirumana Porutham';
+  var MSG = {"fields": "சிவப்பு நிறத்தில் குறிக்கப்பட்ட புலங்களை நிரப்பவும்.", "ok": "WhatsApp திறக்கப்படுகிறது. கோரிக்கையை முடிக்க WhatsApp-இல் அனுப்பு பொத்தானை அழுத்தவும். படிவம் அப்படியே இருக்கும், தேவைப்பட்டால் திருத்தலாம்.", "ok2": "WhatsApp திறக்கப்படுகிறது. கோரிக்கையை முடிக்க WhatsApp-இல் அனுப்பு பொத்தானை அழுத்தவும். படிவம் அப்படியே இருக்கும், தேவைப்பட்டால் திருத்தலாம்."};
   var form = document.getElementById('booking-form');
   var statusEl = document.getElementById('form-status');
+  var hint = document.getElementById('form-hint');
+  var stdGroup = document.getElementById('grp-standard');
+  var porGroup = document.getElementById('grp-porutham');
+  var WA_TEXT = "Vanakkam, I would like to order a report.";
 
   function setError(fieldId, show) {
     var wrap = document.getElementById(fieldId);
@@ -761,42 +789,84 @@
     if (input) input.setAttribute('aria-invalid', show ? 'true' : 'false');
   }
 
+  function setGroup(group, on) {
+    group.hidden = !on;
+    Array.prototype.forEach.call(group.querySelectorAll('input, select'), function (el) {
+      el.disabled = !on;
+      if (!on) el.setAttribute('aria-invalid', 'false');
+    });
+  }
+
+  function clearErrors() {
+    Array.prototype.forEach.call(form.querySelectorAll('.field'), function (f) { f.classList.remove('invalid'); });
+  }
+
+  function refresh() {
+    var s = form.service.value;
+    setGroup(stdGroup, !!s && s !== PORUTHAM);
+    setGroup(porGroup, s === PORUTHAM);
+    hint.hidden = !!s;
+  }
+
+  form.service.addEventListener('change', function () {
+    clearErrors();
+    refresh();
+  });
+
+  function filled(v) { return (v || '').trim().length >= 2; }
+  function validDate(v) { return !!v && new Date(v) <= new Date(); }
+
   function validate() {
     var ok = true;
+    function check(map) {
+      Object.keys(map).forEach(function (id) {
+        setError(id, !map[id]);
+        if (!map[id]) ok = false;
+      });
+    }
+    var s = form.service.value;
+    if (!s) {
+      setError('f-service', true);
+      ok = false;
+    } else {
+      setError('f-service', false);
+    }
     var phone = form.phone.value.replace(/[\s\-().]/g, '');
-    var checks = {
-      'f-service': !!form.service.value.trim(),
-      'f-name': form.name.value.trim().length >= 2,
-      'f-phone': /^\+?\d{7,15}$/.test(phone),
-      'f-dob': !!form.dob.value && new Date(form.dob.value) <= new Date(),
-      'f-tob': !!form.tob.value,
-      'f-pob': form.pob.value.trim().length >= 2
-    };
-    Object.keys(checks).forEach(function (id) {
-      setError(id, !checks[id]);
-      if (!checks[id]) ok = false;
-    });
+    var base = { 'f-phone': /^\+?\d{7,15}$/.test(phone) };
+    if (s === PORUTHAM) {
+      check(Object.assign(base, {
+        'f-b-name': filled(form['b-name'].value),
+        'f-b-dob': validDate(form['b-dob'].value),
+        'f-b-star': !!form['b-star'].value,
+        'f-b-patham': !!form['b-patham'].value,
+        'f-g-name': filled(form['g-name'].value),
+        'f-g-dob': validDate(form['g-dob'].value),
+        'f-g-star': !!form['g-star'].value,
+        'f-g-patham': !!form['g-patham'].value
+      }));
+    } else if (s) {
+      check(Object.assign(base, {
+        'f-name': filled(form.name.value),
+        'f-dob': validDate(form.dob.value),
+        'f-tob': !!form.tob.value,
+        'f-pob': filled(form.pob.value)
+      }));
+    } else {
+      check(base);
+    }
     return ok;
   }
 
   function buildMessage() {
-    var v = function (n) { return (form.elements[n].value || '').trim(); };
-    var lines = [
-      'Vanakkam, I would like to order a report.',
-      '',
-      'Report: ' + v('service'),
-      'Name: ' + v('name'),
-      'Phone: ' + v('phone'),
-      'Date of Birth: ' + v('dob'),
-      'Time of Birth: ' + v('tob'),
-      'Place of Birth: ' + v('pob')
-    ];
-    if (v('p_dob') || v('p_tob') || v('p_pob')) {
-      lines.push('Partner Date of Birth: ' + v('p_dob'));
-      lines.push('Partner Time of Birth: ' + v('p_tob'));
-      lines.push('Partner Place of Birth: ' + v('p_pob'));
+    var v = function (n) { return (form.elements[n] ? form.elements[n].value || '' : '').trim(); };
+    var lines = [WA_TEXT, '', 'Report: ' + v('service')];
+    if (v('service') === PORUTHAM) {
+      lines.push('', 'Bride Name: ' + v('b-name'), 'Bride Date of Birth: ' + v('b-dob'), 'Bride Star: ' + v('b-star'), 'Bride Patham: ' + v('b-patham'));
+      lines.push('', 'Groom Name: ' + v('g-name'), 'Groom Date of Birth: ' + v('g-dob'), 'Groom Star: ' + v('g-star'), 'Groom Patham: ' + v('g-patham'));
+    } else {
+      lines.push('Name: ' + v('name'), 'Date of Birth: ' + v('dob'), 'Time of Birth: ' + v('tob'), 'Location: ' + v('pob'));
     }
-    lines.push('Preferred Language: ' + v('lang'));
+    lines.push('', 'Phone: ' + v('phone'), 'Preferred Language: ' + v('lang'));
     var notes = v('notes');
     if (notes) lines.push('Notes: ' + notes);
     return lines.join('\n');
@@ -814,23 +884,25 @@
 
   document.getElementById('send-wa').addEventListener('click', function () {
     if (!validate()) {
-      showStatus('err', 'சிவப்பு நிறத்தில் குறிக்கப்பட்ட புலங்களை நிரப்பவும்.');
+      showStatus('err', MSG.fields);
       return;
     }
     openWhatsApp();
-    showStatus('ok', 'WhatsApp is opening with your details. Please tap send to complete your request.');
+    showStatus('ok', MSG.ok);
   });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (form.website && form.website.value) return; // honeypot
     if (!validate()) {
-      showStatus('err', 'சிவப்பு நிறத்தில் குறிக்கப்பட்ட புலங்களை நிரப்பவும்.');
+      showStatus('err', MSG.fields);
       return;
     }
     openWhatsApp();
-    showStatus('ok', 'WhatsApp திறக்கப்படுகிறது. கோரிக்கையை முடிக்க WhatsApp-இல் அனுப்பு பொத்தானை அழுத்தவும். படிவம் அப்படியே இருக்கும், தேவைப்பட்டால் திருத்தலாம்.');
+    showStatus('ok', MSG.ok);
   });
+
+  refresh();
 })();
 </script>
 
